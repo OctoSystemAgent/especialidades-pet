@@ -1,0 +1,389 @@
+/* ============================================================
+   Especialidades Pet — Enhancements (clean, subtle)
+   ============================================================ */
+
+:root {
+  --glow-teal: rgba(0, 197, 207, .18);
+}
+
+/* ============================================================
+   HERO — Floating orbs
+   ============================================================ */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  animation: orb-float 10s ease-in-out infinite;
+}
+.hero-orb-1 {
+  width: 420px; height: 420px;
+  background: rgba(0, 197, 207, .15);
+  top: -60px; right: 5%;
+}
+.hero-orb-2 {
+  width: 280px; height: 280px;
+  background: rgba(0, 50, 60, .22);
+  bottom: 60px; left: 2%;
+  animation-delay: -5s;
+  animation-direction: reverse;
+}
+.hero-orb-3 {
+  width: 180px; height: 180px;
+  background: rgba(0, 197, 207, .12);
+  top: 45%; right: 32%;
+  animation-delay: -2s;
+}
+@keyframes orb-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-20px); }
+}
+
+/* ============================================================
+   STATS SECTION
+   ============================================================ */
+.stats { position: relative; z-index: 2; }
+
+.stats-inner {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, #006870 55%, var(--secondary) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.stats-inner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 50%, rgba(255,255,255,.05) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 50%, rgba(0,197,207,.14) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  position: relative;
+  z-index: 1;
+}
+.stat-item {
+  padding: 52px 40px;
+  text-align: center;
+  position: relative;
+}
+.stat-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 25%; bottom: 25%;
+  width: 1px;
+  background: rgba(255,255,255,.15);
+}
+.stat-number-wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+  margin-bottom: 10px;
+}
+.stat-number {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--white);
+}
+.stat-suffix {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+.stat-label {
+  font-size: .82rem;
+  color: rgba(255,255,255,.68);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   SECTION HEADER — Gradient heading + eyebrow underline
+   ============================================================ */
+.section-header h2 {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 55%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Reset for elements that must not inherit gradient text */
+.cta-text h2,
+.hero-text h1,
+.medico-header h3,
+.esp-body h3,
+.dif-card h3,
+.footer-col h4,
+.brand-name {
+  background: none;
+  -webkit-text-fill-color: unset;
+}
+
+.eyebrow-dark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+.eyebrow-dark::after {
+  content: '';
+  display: block;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, var(--secondary), var(--accent));
+  border-radius: 2px;
+  transition: width .9s ease .2s;
+}
+.section-header.visible .eyebrow-dark::after { width: 32px; }
+
+/* ============================================================
+   CARDS — Hover glow (no animations, just shadow + border)
+   ============================================================ */
+.dif-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 14px 40px rgba(0, 107, 115, .14),
+    0 0 0 1.5px var(--accent),
+    0 0 28px var(--glow-teal);
+}
+
+.esp-card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 14px 40px rgba(0, 107, 115, .14),
+    0 0 0 1px rgba(0, 197, 207, .45),
+    0 0 28px var(--glow-teal);
+}
+
+.medico-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 14px 40px rgba(0, 107, 115, .16),
+    0 0 0 1.5px rgba(0, 197, 207, .4),
+    0 0 28px var(--glow-teal);
+}
+
+/* ============================================================
+   ICONS — Scale + glow on hover
+   ============================================================ */
+.dif-icon {
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.dif-card:hover .dif-icon {
+  transform: scale(1.1);
+  box-shadow: 0 0 22px rgba(0, 197, 207, .45);
+}
+
+.esp-icon-wrap {
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.esp-card:hover .esp-icon-wrap {
+  transform: scale(1.06) rotate(-4deg);
+  box-shadow: 0 6px 20px rgba(0, 163, 173, .35);
+}
+
+/* ============================================================
+   BUTTONS — Shine on hover
+   ============================================================ */
+.btn,
+.btn-nav-cta {
+  position: relative;
+  overflow: hidden;
+}
+.btn::before,
+.btn-nav-cta::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -80%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+  transform: skewX(-18deg);
+  transition: left .5s ease;
+  pointer-events: none;
+}
+.btn:hover::before,
+.btn-nav-cta:hover::before { left: 145%; }
+
+/* ============================================================
+   BANNER PET
+   ============================================================ */
+.banner-pet {
+  background:
+    radial-gradient(ellipse at 0% 50%, rgba(0,50,60,.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 100% 30%, rgba(0,197,207,.15) 0%, transparent 50%),
+    linear-gradient(135deg, #004D5C 0%, #006B73 40%, #00A3AD 80%, #00BFC9 100%);
+  overflow: hidden;
+}
+
+.banner-pet-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 440px;
+}
+
+/* Left: text */
+.banner-pet-text {
+  padding: 64px 56px 64px 0;
+  margin-left: calc((100vw - 1180px) / 2);
+  padding-left: 28px;
+}
+
+@media (min-width: 1236px) {
+  .banner-pet-text { margin-left: calc((100vw - 1180px) / 2); }
+}
+
+.banner-logo-mark {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  filter: brightness(0) invert(1);
+  opacity: .85;
+}
+
+.banner-pet-text h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.hl-banner {
+  font-style: italic;
+  color: #A8EEF2;
+  text-decoration: underline;
+  text-decoration-color: rgba(0,197,207,.5);
+  text-underline-offset: 5px;
+}
+
+.banner-pet-text p {
+  color: rgba(255,255,255,.8);
+  font-size: .97rem;
+  line-height: 1.65;
+  margin-bottom: 32px;
+  max-width: 400px;
+}
+
+.btn-banner-wpp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25D366;
+  color: var(--white);
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: .92rem;
+  transition: all var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.btn-banner-wpp:hover {
+  background: #1ebe5c;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37,211,102,.4);
+  color: var(--white);
+}
+.btn-banner-wpp::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -80%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+  transform: skewX(-18deg);
+  transition: left .5s ease;
+  pointer-events: none;
+}
+.btn-banner-wpp:hover::before { left: 145%; }
+
+/* Right: image */
+.banner-pet-img {
+  position: relative;
+  height: 440px;
+  overflow: hidden;
+}
+
+.banner-animal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* When no pet image — show logo centered */
+.banner-pet-img.no-img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,.08);
+}
+.banner-pet-img.no-img .banner-logo-float {
+  position: static;
+  transform: none;
+}
+
+/* Floating logo badge over the pet image */
+.banner-logo-float {
+  position: absolute;
+  bottom: 28px;
+  left: 28px;
+  width: 130px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  border: 2px solid rgba(255,255,255,.3);
+}
+.banner-logo-float img {
+  width: 100%;
+  display: block;
+}
+
+/* Gradient fade on left edge of image */
+.banner-pet-img::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #006B73 0%, transparent 35%);
+  z-index: 1;
+  pointer-events: none;
+}
+.banner-logo-float { z-index: 2; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .stats-grid   { grid-template-columns: 1fr; }
+  .stat-item    { padding: 36px 24px; }
+  .stat-item::after { display: none; }
+  .stat-number  { font-size: 2.8rem; }
+  .hero-orb-1   { width: 260px; height: 260px; top: -20px; right: -20px; opacity: .55; }
+  .hero-orb-2, .hero-orb-3 { display: none; }
+
+  .banner-pet-inner   { grid-template-columns: 1fr; }
+  .banner-pet-text    { padding: 52px 28px 36px; margin-left: 0; }
+  .banner-pet-text h2 { font-size: 1.9rem; }
+  .banner-pet-img     { height: 280px; }
+  .banner-pet-img::before { background: linear-gradient(180deg, #006B73 0%, transparent 30%); }
+}
+@media (max-width: 480px) {
+  .stat-number { font-size: 2.4rem; }
+  .stat-item   { padding: 28px 20px; }
+  .banner-pet-text h2 { font-size: 1.65rem; }
+}
